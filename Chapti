@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, Chapti 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Nunito',sans-serif;
+}
+body{
+  background:#000;
+  color:#fff;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* COMMON SCREEN */
+.screen{
+  position:absolute;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:22px;
+}
+.screen.active{
+  display:flex;
+}
+
+/* TYPO */
+h1{
+  font-family:'Pacifico',cursive;
+  font-size:34px;
+  margin-bottom:14px;
+}
+p{
+  font-size:18px;
+  line-height:1.6;
+  margin-bottom:16px;
+}
+
+/* BUTTONS */
+button{
+  padding:14px 32px;
+  border-radius:30px;
+  border:none;
+  font-size:18px;
+  margin:8px;
+  background:#ff5c8a;
+  color:#fff;
+  cursor:pointer;
+}
+.no{
+  background:rgba(0,0,0,.5);
+  border:1px solid #fff;
+  position:absolute;
+}
+
+/* ESCAPE NO BUTTON */
+.no:hover,
+.no:active{
+  top:10%;
+  left:10%;
+}
+
+/* ROTARY */
+#rotaryWrap{
+  width:220px;
+  height:360px;
+  perspective:1200px;
+}
+#rotary{
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+#rotary img{
+  position:absolute;
+  width:180px;
+  height:280px;
+  left:20px;
+  top:40px;
+  border-radius:18px;
+  object-fit:cover;
+}
+
+/* ROSES */
+.roses{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,0,80,.5) 2px, transparent 3px),
+    radial-gradient(circle at 70% 30%, rgba(255,0,80,.5) 2px, transparent 3px);
+  animation:fall 6s linear infinite;
+}
+@keyframes fall{
+  to{background-position:0 600px,0 800px;}
+}
+
+/* POEM SCREEN */
+.poem-bg{
+  background:url("https://i.ibb.co/DgLpgm1p/IMG-20250620-WA0098.jpg") center/cover no-repeat;
+}
+.poem-bg::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  backdrop-filter:blur(14px);
+  background:rgba(0,0,0,.65);
+}
+.poem-content{
+  position:relative;
+  max-width:500px;
+  width:100%;
+}
+.poem-scroll{
+  overflow-y:auto;
+  max-height:70vh;
+  padding:10px;
+}
+.poem-scroll::-webkit-scrollbar{
+  width:0;
+}
+.highlight{
+  font-weight:700;
+  color:#ff9ecb;
+  font-size:20px;
+}
+
+/* FINAL CELEBRATION */
+.fireworks{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 30% 40%, gold 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, pink 2px, transparent 3px),
+    radial-gradient(circle at 50% 20%, cyan 2px, transparent 3px);
+  animation:boom 1.5s infinite;
+}
+@keyframes boom{
+  to{background-position:0 -300px,0 -500px,0 -700px;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="PASTE_YOUR_MP3_LINK_HERE.mp3" type="audio/mpeg">
+</audio>
+
+<!-- STEP 1 -->
+<div class="screen active" id="s1">
+  <h1>Hello Cutepie 💕</h1>
+  <p>Richa aka Chapti 🌸</p>
+</div>
+
+<!-- STEP 2 -->
+<div class="screen" id="s2">
+  <p>Do you wanna see something special for you? 💝</p>
+  <button id="yes1">Yes</button>
+  <button class="no" id="no1">No</button>
+</div>
+
+<!-- STEP 3 ROTARY -->
+<div class="screen" id="s3">
+  <div class="roses"></div>
+  <p>Just look… 💗</p>
+  <div id="rotaryWrap">
+    <div id="rotary"></div>
+  </div>
+</div>
+
+<!-- STEP 4 -->
+<div class="screen" id="s4">
+  <p>Should I ask you something? 🫶</p>
+  <button id="yes2">Yes</button>
+  <button class="no" id="no2">No</button>
+</div>
+
+<!-- STEP 5 POEM -->
+<div class="screen poem-bg" id="s5">
+  <div class="poem-content">
+    <p class="highlight">Mnn ki kuchh panti</p>
+    <div class="poem-scroll">
+      <p>
+Jo jahir ho jaye, wo dard kaisa?<br>
+Aur jo mukammal ho jaye, wo pyar kaisa?<br><br>
+
+Ke sab kehte hain pyar mein barbaad ho gaye,<br>
+Koi bolta pyar mein abaad ho gaye,<br>
+Toh wo dharti par jannat ka ehsaas kaisa?<br><br>
+
+Log apne hi pyar ko badnaam karne mein tule hain,<br>
+Ek baat batao, wo pyar tha toh<br>
+Aaj uske liye nafrat kaisa?<br><br>
+
+Bhari mehfil mein khudko aashiq kehte ho,<br>
+Kuchh halaat ke chalte peeche hat gaye,<br>
+Ab batao ye aashiqui kaisi?<br><br>
+
+Sach kehte hain sab,<br>
+Mil jaye toh mitti, na mile toh heera.<br>
+Mili toh kadar nahi ki,<br>
+Toh bolo ab khone pe pachhtava kaisa?
+      </p>
+    </div>
+    <p style="opacity:.75;margin-top:10px;">— Vinodkr</p>
+    <button id="yes3">Press Yes</button>
+  </div>
+</div>
+
+<!-- STEP 6 CONFESSION -->
+<div class="screen" id="s6">
+  <p>
+I met many people… but you were special ✨<br><br>
+I don’t expect love.<br>
+Love is automatic, not demanded.<br><br>
+So I confess here… quietly 💗
+  </p>
+  <button id="yes4">Continue</button>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="s7">
+  <div class="fireworks"></div>
+  <h1>Happy Propose Day 💖</h1>
+  <p>
+To the dearest friend, Chapti 🌸<br><br>
+I’ll stay single for you, because I believe<br>
+everything in life happens for a reason 🙏<br><br>
+Thank you for your time…<br>
+and sorry for anything annoying I ever did 😚
+  </p>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* STEP 1 → STEP 2 */
+setTimeout(()=>show('s2'),5000);
+
+/* MUSIC + NEXT */
+document.getElementById('yes1').onclick=()=>{
+  document.getElementById('bgm').play();
+  show('s3');
+  startRotary();
+};
+
+/* ESCAPE NO */
+['no1','no2'].forEach(id=>{
+  const b=document.getElementById(id);
+  b.onmouseover=b.ontouchstart=()=>{
+    b.style.top=Math.random()*70+'%';
+    b.style.left=Math.random()*70+'%';
+  };
+});
+
+/* ROTARY */
+function startRotary(){
+  const imgs=[
+    "https://i.ibb.co/Nnf9fd7N/IMG-20250620-WA0099.jpg",
+    "https://i.ibb.co/DPpJLKQn/IMG-20250620-WA0101.jpg",
+    "https://i.ibb.co/MxvFFCYS/IMG-20250620-WA0100.jpg",
+    "https://i.ibb.co/xVy67vb/IMG-20250408-WA0013-1.jpg",
+    "https://i.ibb.co/1GWKrdnh/IMG-20250408-WA0014-1.jpg",
+    "https://i.ibb.co/N28ZpYHp/IMG-20250331-WA0023.jpg"
+  ].sort(()=>Math.random()-0.5);
+
+  const rot=document.getElementById('rotary');
+  const total=imgs.length;
+  const radius=360;
+
+  rot.innerHTML="";
+  imgs.forEach((src,i)=>{
+    const img=document.createElement('img');
+    img.src=src;
+    img.style.transform=`rotateY(${i*(360/total)}deg) translateZ(${radius}px)`;
+    rot.appendChild(img);
+  });
+
+  rot.style.transition="transform 14s linear";
+  setTimeout(()=>rot.style.transform="rotateY(-360deg)",300);
+  setTimeout(()=>show('s4'),15000);
+}
+
+/* FLOW */
+document.getElementById('yes2').onclick=()=>show('s5');
+document.getElementById('yes3').onclick=()=>show('s6');
+document.getElementById('yes4').onclick=()=>show('s7');
+</script>
+
+</body>
+</html>
